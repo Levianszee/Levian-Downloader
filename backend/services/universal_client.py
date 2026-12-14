@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 from urllib.parse import urlparse
 
@@ -165,8 +166,17 @@ class UniversalDownloaderClient:
     """HTTP client communicating with the local/remote universalDownloader Node.js service."""
 
     def __init__(self, base_url: str | None = None, timeout: float | None = None) -> None:
-        self.base_url = (base_url or settings.primary_engine_url).rstrip("/")
+        self._explicit_base_url = base_url.rstrip("/") if base_url else None
         self.timeout = timeout or settings.primary_engine_timeout
+
+    @property
+    def base_url(self) -> str:
+        if self._explicit_base_url:
+            return self._explicit_base_url
+        runtime_env = os.getenv("LEVIAN_PRIMARY_ENGINE_URL", "").strip()
+        if runtime_env:
+            return runtime_env.rstrip("/")
+        return settings.primary_engine_url.rstrip("/")
 
     async def is_healthy(self) -> bool:
         try:
