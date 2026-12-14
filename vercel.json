@@ -1,0 +1,44 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "engines/universal_downloader/index.js",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "frontend/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/engine/(.*)",
+      "dest": "engines/universal_downloader/index.js"
+    },
+    {
+      "src": "/engine",
+      "dest": "engines/universal_downloader/index.js"
+    },
+    {
+      "src": "/api/v1/(.*)",
+      "dest": "api/index.py"
+    },
+    {
+      "src": "/(health|docs|redoc|openapi\\.json)",
+      "dest": "api/index.py"
+    },
+    {
+      "src": "/(assets|css|js)/(.*)",
+      "dest": "frontend/$1/$2"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "frontend/index.html"
+    }
+  ]
+}

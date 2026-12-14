@@ -1,0 +1,35 @@
+services:
+  levian-primary-engine:
+    build:
+      context: ./engines/universal_downloader
+      dockerfile: Dockerfile
+    container_name: levian-primary-engine
+    restart: unless-stopped
+    environment:
+      - PORT=3000
+    expose:
+      - "3000"
+
+  levian-downloader:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: levian-downloader
+    restart: unless-stopped
+    depends_on:
+      - levian-primary-engine
+    ports:
+      - "${LEVIAN_PORT:-8000}:8000"
+    environment:
+      - LEVIAN_APP_NAME=Levian Downloader
+      - LEVIAN_ENV=production
+      - LEVIAN_HOST=0.0.0.0
+      - LEVIAN_PORT=8000
+      - LEVIAN_LOG_LEVEL=info
+      - LEVIAN_PRIMARY_ENGINE_URL=http://levian-primary-engine:3000
+      - LEVIAN_F2_CONCURRENCY=4
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 3

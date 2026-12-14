@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Levian Downloader | Multi-Platform Social Media Downloader</title>
+  <meta name="title" content="Levian Downloader | Multi-Platform Social Media Downloader">
+  <meta name="description" content="One platform. Multiple social networks. Download your favorite content with ease using Levian Downloader.">
+  <meta name="theme-color" content="#09090B">
+  <meta name="application-name" content="Levian Downloader">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Levian Downloader | Download Anything. Effortlessly.">
+  <meta property="og:description" content="One platform. Multiple social networks. Download your favorite content with ease.">
+  <meta property="og:site_name" content="Levian Downloader">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Levian Downloader | Download Anything. Effortlessly.">
+  <meta name="twitter:description" content="One platform. Multiple social networks. Download your favorite content with ease.">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/styles.css?v=2.4">
+</head>
+<body>
+  <a class="skip-link" href="#downloader">Skip to downloader</a>
+
+  <!-- Initial Loading Screen -->
+  <div id="app-loader" class="app-loader" role="status" aria-live="polite" aria-label="Loading Levian Downloader">
+    <div class="loader-card">
+      <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="10" fill="#FFFFFF"/>
+        <path d="M13 11V24H18" stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M24 11V23M24 23L19.5 18.5M24 23L28.5 18.5" stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 29H28" stroke="#09090B" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      <div class="loader-title">Levian Downloader</div>
+      <div class="loader-track" aria-hidden="true">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#downloader" class="brand" aria-label="Levian Downloader home">
+        <svg class="brand-mark" viewBox="0 0 40 40" width="30" height="30" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="#FFFFFF"/>
+          <path d="M13 11V24H18" stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 11V23M24 23L19.5 18.5M24 23L28.5 18.5" stroke="#09090B" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M12 29H28" stroke="#09090B" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Levian Downloader</span>
+      </a>
+
+      <nav class="header-actions" aria-label="Utility navigation">
+        <a href="/docs" class="nav-link" target="_blank" rel="noopener noreferrer">API</a>
+        <button
+          type="button"
+          id="history-toggle"
+          class="btn btn-secondary btn-sm"
+          aria-haspopup="dialog"
+          aria-controls="history-drawer"
+          aria-expanded="false"
+        >
+          <span>History</span>
+          <span id="history-count" class="count-tag">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="downloader" class="main-stage">
+    <div class="container stage-inner">
+      <!-- Centered Minimal Hero -->
+      <div class="hero-copy">
+        <h1>Download Anything.</h1>
+        <p class="hero-description">
+          Paste a link from your favorite social network.
+        </p>
+      </div>
+
+      <!-- Single-Focus Downloader Input -->
+      <section class="downloader-box" aria-label="Media URL downloader">
+        <form id="extract-form" class="extract-form" novalidate>
+          <label for="media-url-input" class="sr-only">Social Media URL</label>
+
+          <div class="input-group">
+            <div class="input-wrap">
+              <input
+                id="media-url-input"
+                name="url"
+                type="url"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste a video, audio, or post URL..."
+                aria-describedby="detected-platform"
+                required
+              >
+              <button
+                type="button"
+                id="clear-url-btn"
+                class="input-clear-btn"
+                aria-label="Clear URL input"
+                hidden
+              >
+                <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </div>
+
+            <div class="form-buttons">
+              <button type="button" id="paste-btn" class="btn btn-secondary">
+                Paste
+              </button>
+              <button type="submit" id="extract-submit-btn" class="btn btn-primary">
+                Download
+              </button>
+            </div>
+          </div>
+
+          <div class="meta-bar">
+            <span id="detected-platform" class="detected-platform" aria-live="polite">
+              Supports 20 platforms including YouTube, TikTok, Instagram, Facebook, X, and Spotify
+            </span>
+          </div>
+        </form>
+
+        <!-- Dynamic Result / Loading / Error Region -->
+        <div id="workspace-region" class="workspace-region" aria-live="polite">
+          <!-- Empty State (quiet & unobtrusive) -->
+          <div id="state-empty" class="state-empty-quiet">
+            <details class="platforms-disclosure">
+              <summary>View supported platforms (<span id="platform-total">20</span>)</summary>
+              <div id="platforms-pills" class="platforms-pills">Loading platforms...</div>
+            </details>
+          </div>
+
+          <!-- Loading State -->
+          <div id="state-loading" class="state-panel" hidden>
+            <div class="loading-row">
+              <span class="spinner" aria-hidden="true"></span>
+              <div>
+                <h2 id="loading-heading" class="state-heading">Fetching media...</h2>
+                <p id="loading-detail" class="state-text">Checking available video, audio, and image formats.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Error State -->
+          <div id="state-error" class="state-panel state-error" role="alert" hidden>
+            <div class="error-header">
+              <span id="error-code" class="error-code">ERROR</span>
+              <h2 id="error-title" class="state-heading">Could not extract media</h2>
+            </div>
+            <p id="error-message" class="error-message"></p>
+            <p id="error-action" class="error-action"></p>
+            <div class="error-controls">
+              <button type="button" id="error-retry-btn" class="btn btn-primary btn-sm">
+                Retry
+              </button>
+              <button type="button" id="error-reset-btn" class="btn btn-secondary btn-sm">
+                Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Result State -->
+          <div id="state-result" class="result-panel" hidden>
+            <div class="result-overview">
+              <div class="result-thumb-wrap">
+                <img
+                  id="result-thumb"
+                  class="result-thumb"
+                  src=""
+                  alt=""
+                  width="320"
+                  height="180"
+                  loading="eager"
+                >
+                <div id="result-thumb-fallback" class="result-thumb-fallback" hidden>
+                  <span>No preview</span>
+                </div>
+              </div>
+
+              <div class="result-meta">
+                <div class="result-tags">
+                  <span id="result-platform" class="meta-tag meta-tag--strong">Platform</span>
+                  <span id="result-duration" class="meta-tag">Duration</span>
+                </div>
+                <h2 id="result-title" class="result-title">Media Title</h2>
+                <p class="result-sub">
+                  <span id="result-author-name">Unknown</span>
+                  <span aria-hidden="true"> / </span>
+                  <span id="result-engine-mode">Levian Engine</span>
+                </p>
+                <a
+                  id="result-source-link"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="source-link"
+                >
+                  Open original link
+                </a>
+              </div>
+            </div>
+
+            <div id="result-notice" class="result-notice" hidden></div>
+
+            <div class="formats-header">
+              <h3 class="formats-heading">Downloads</h3>
+              <div id="format-tabs" class="format-tabs" role="tablist" aria-label="Filter media formats">
+                <button type="button" role="tab" class="tab-btn is-active" data-filter="all" aria-selected="true">All</button>
+                <button type="button" role="tab" class="tab-btn" data-filter="video" aria-selected="false">Video</button>
+                <button type="button" role="tab" class="tab-btn" data-filter="audio" aria-selected="false">Audio</button>
+                <button type="button" role="tab" class="tab-btn" data-filter="image" aria-selected="false">Image</button>
+              </div>
+            </div>
+
+            <div id="formats-list" class="formats-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">&copy; 2026 Levian Downloader. All rights reserved.</p>
+      <a href="/docs" class="footer-link" target="_blank" rel="noopener noreferrer">API Docs</a>
+    </div>
+  </footer>
+
+  <!-- Slide-over History Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside
+    id="history-drawer"
+    class="history-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="history-drawer-title"
+    hidden
+  >
+    <div class="drawer-header">
+      <h2 id="history-drawer-title">History</h2>
+      <button type="button" id="history-close" class="icon-btn" aria-label="Close history drawer">
+        <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+          <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div id="history-list" class="drawer-body"></div>
+    <div class="drawer-footer">
+      <button type="button" id="history-clear-btn" class="btn btn-secondary btn-sm">
+        Clear History
+      </button>
+    </div>
+  </aside>
+
+  <script src="/js/app.js?v=2.5" defer></script>
+</body>
+</html>

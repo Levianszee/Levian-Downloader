@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: levian-downloader
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: LEVIAN_APP_NAME
+        value: Levian Downloader
+      - key: LEVIAN_ENV
+        value: production
+      - key: LEVIAN_PORT
+        value: "8000"
